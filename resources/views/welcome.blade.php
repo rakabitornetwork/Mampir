@@ -82,6 +82,56 @@
         </section>
     @endif
 
+    {{-- Roasting the host's own photo (not shown in normal mode) --}}
+    @unless ($normal)
+        @php
+            $roasts = [
+                ['top: 10%; left: 42%', 'Rambut', 'Habis kesetrum colokan, belum sempat nyisir. Gaya ini dinamakan "Wi-Fi putus".'],
+                ['top: 52%; left: 58%', 'Mata', 'Nunduk terus. Bukan rendah hati, lagi nyari sinyal di layar HP.'],
+                ['top: 56%; left: 22%', 'Kacamata', 'Dipakai biar kelihatan pinter. Hasilnya: kelihatan ngantuk versi HD.'],
+                ['top: 28%; left: 86%', 'Tembok', 'Satu-satunya hal di foto ini yang lebih terawat dari servernya.'],
+                ['top: 86%; left: 12%', 'Tali Tas', 'Isinya cuma charger, struk parkir Rp 2.000, dan harapan.'],
+            ];
+        @endphp
+        <section class="mx-auto max-w-6xl px-4 py-8">
+            <h2 class="text-3xl font-black uppercase">Kenalan Sama Tuan Rumah (Terpaksa)</h2>
+            <p class="mt-1 font-bold">Foto ini ditemukan di folder <span class="bg-black px-1 text-stabilo">/sampah</span>. Kami cuma memindahkan ke tempat yang lebih layak. Kayaknya.</p>
+
+            <div class="mt-6 grid items-center gap-10 lg:grid-cols-[2fr_3fr]">
+                <figure class="relative mx-auto w-full max-w-sm rotate-2 border-4 border-black bg-white p-3 pb-12 shadow-brutal-lg">
+                    <div class="relative">
+                        <img src="{{ asset('images/tuan-rumah.jpg') }}" alt="Foto tuan rumah mampir.my.id yang sedang di-roasting"
+                             width="717" height="1100" loading="lazy" class="block w-full border-2 border-black grayscale-[30%]">
+                        @foreach ($roasts as $index => [$position, $label])
+                            <span class="absolute grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-black bg-alarm text-sm font-black text-white shadow-brutal-sm"
+                                  style="{{ $position }}" title="{{ $label }}">{{ $index + 1 }}</span>
+                        @endforeach
+                        <span class="absolute -top-3 -right-3 rotate-12 border-2 border-black bg-stabilo px-2 py-1 text-xs font-black uppercase shadow-brutal-sm">Barang Bukti</span>
+                    </div>
+                    <figcaption class="absolute inset-x-3 bottom-3 text-center text-sm font-black">
+                        "Ngakunya ganteng maksimal."
+                    </figcaption>
+                </figure>
+
+                <div class="grid gap-4">
+                    <ol class="grid gap-3">
+                        @foreach ($roasts as $index => [$position, $label, $roast])
+                            <li class="card flex items-start gap-3 p-4">
+                                <span class="grid size-8 shrink-0 place-items-center rounded-full border-2 border-black bg-alarm font-black text-white">{{ $index + 1 }}</span>
+                                <p><span class="font-black uppercase">{{ $label }}:</span> {{ $roast }}</p>
+                            </li>
+                        @endforeach
+                    </ol>
+                    <div class="card flex flex-wrap items-center justify-between gap-3 bg-black! p-4 text-stabilo">
+                        <span class="font-black uppercase">Rating Kegantengan</span>
+                        <span class="text-xl tracking-widest" aria-label="2 dari 5 bintang">★★☆☆☆</span>
+                        <span class="w-full text-xs">Tim verifikasi masih menolak klaim "ganteng maksimal". Banding bisa diajukan lewat loket antrean.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endunless
+
     {{-- Latest posts --}}
     <section id="artikel" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-8">
         <div class="mb-6 flex items-end justify-between gap-4">

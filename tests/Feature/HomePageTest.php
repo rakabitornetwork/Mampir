@@ -102,4 +102,19 @@ class HomePageTest extends TestCase
             ->assertDontSee('<script>alert(1)</script>', false)
             ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);
     }
+
+    public function test_host_photo_roast_is_shown_outside_normal_mode_only(): void
+    {
+        $settings = SiteSetting::current();
+
+        $settings->update(['active_mode' => SiteMode::ParkingAttendant]);
+        $this->get('/')
+            ->assertSee('Kenalan Sama Tuan Rumah (Terpaksa)')
+            ->assertSee(asset('images/tuan-rumah.jpg'));
+
+        $settings->update(['active_mode' => SiteMode::Normal]);
+        $this->get('/')
+            ->assertDontSee('Kenalan Sama Tuan Rumah')
+            ->assertDontSee('images/tuan-rumah.jpg');
+    }
 }
