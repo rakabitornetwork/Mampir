@@ -42,7 +42,7 @@
                     <a href="{{ route('login') }}" class="btn btn-secondary btn-sm"><i data-lucide="log-in" class="size-4"></i> Masuk</a>
                 @endauth
                 @if ($settings->showsExitTrap())
-                    <button type="button" @click="$dispatch('mampir-exit')" class="btn btn-danger btn-sm">
+                    <button type="button" x-data @click="$dispatch('mampir-exit')" class="btn btn-danger btn-sm">
                         <i data-lucide="log-out" class="size-4"></i> Keluar
                     </button>
                 @endif
