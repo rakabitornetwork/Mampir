@@ -31,6 +31,9 @@
             <div>
                 <h2 class="text-2xl font-black uppercase sm:text-3xl">Makasih, Bos!</h2>
                 <p class="mt-3 font-bold">Uangnya pura-pura diterima. Kembaliannya pura-pura juga gak ada. Hati-hati di jalan, kiri... kiri... yak lurus!</p>
+                <p x-show="closeBlocked" x-cloak class="mt-4 border-2 border-black bg-stabilo p-3 text-sm font-bold">
+                    Browser-nya ngeyel, gak ngebolehin tab ditutup otomatis. Tutup sendiri ya, Bang (Ctrl+W / ⌘+W).
+                </p>
                 <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
                     <button type="button" @click="leave()" class="btn btn-danger">Beneran Pergi</button>
                     <button type="button" @click="close()" class="btn btn-secondary">Balik Lagi Deh</button>

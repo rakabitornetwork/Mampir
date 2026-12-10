@@ -203,6 +203,7 @@
         window.Alpine.data('exitTrap', (everyTime) => ({
             open: false,
             paid: false,
+            closeBlocked: false,
             storageKey: 'mampir_parkir_dipalak',
 
             init() {
@@ -218,6 +219,7 @@
 
                 sessionStorage.setItem(this.storageKey, '1');
                 this.paid = false;
+                this.closeBlocked = false;
                 this.open = true;
                 lockScroll(true);
                 Sound.whistle();
@@ -233,13 +235,16 @@
                 lockScroll(false);
             },
 
+            /**
+             * Close the tab. Browsers only allow this for tabs opened by a
+             * script or with a single history entry, so tell the visitor to
+             * close it themselves when the browser refuses.
+             */
             leave() {
-                this.close();
-                if (window.history.length > 1) {
-                    window.history.back();
-                } else {
-                    window.location.href = 'about:blank';
-                }
+                window.close();
+                setTimeout(() => {
+                    if (!window.closed) this.closeBlocked = true;
+                }, 300);
             },
         }));
     });
