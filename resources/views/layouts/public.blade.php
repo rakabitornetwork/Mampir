@@ -59,7 +59,7 @@
         'border-t-2 border-black bg-black text-stabilo' => ! $normal,
         'border-t border-slate-200 bg-white text-slate-500' => $normal,
     ])>
-        <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div class="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-6 text-center text-sm sm:flex-row sm:justify-between sm:text-left">
             <p>&copy; {{ now()->year }} {{ $settings->site_name }}.
                 {{ $normal ? 'Hak cipta dilindungi.' : 'Hak cipta dilindungi, hak pengunjung belum tentu.' }}</p>
             <p>{{ $normal ? 'Dibuat dengan Laravel.' : 'Dibuat sambil rebahan. Server numpang.' }}</p>
