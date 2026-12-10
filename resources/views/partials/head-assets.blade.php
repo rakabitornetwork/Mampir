@@ -14,7 +14,7 @@
         .theme-chaos .card { @apply border-2 border-black bg-white shadow-brutal; }
         .theme-normal .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
 
-        .btn { @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 font-bold transition select-none; }
+        .btn { @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-center leading-snug font-bold transition select-none; }
         .theme-chaos .btn { @apply border-2 border-black shadow-brutal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-sm active:translate-x-1 active:translate-y-1 active:shadow-none; }
         .theme-normal .btn { @apply rounded-lg font-semibold; }
         .theme-chaos .btn-primary { @apply bg-stabilo text-black; }

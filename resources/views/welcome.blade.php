@@ -154,7 +154,12 @@
                                 <li class="flex gap-2"><i data-lucide="check" class="size-4 shrink-0"></i> {{ $feature }}</li>
                             @endforeach
                         </ul>
-                        <a href="{{ $ctaUrl }}" class="btn {{ $tier->is_highlighted ? 'btn-blue' : 'btn-secondary' }} mt-6 w-full">{{ $tier->button_text }}</a>
+                        <a href="{{ $ctaUrl }}" @class([
+                            'btn mt-6 w-full',
+                            'btn-blue' => $tier->is_highlighted,
+                            'btn-secondary' => ! $tier->is_highlighted,
+                            'rotate-1' => $tier->is_highlighted && ! $normal,
+                        ])>{{ $tier->button_text }}</a>
                     </div>
                 @endforeach
             </div>
