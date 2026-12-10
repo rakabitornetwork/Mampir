@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = User::query()->firstOrNew(['email' => 'cimet@mampir.my.id']);
+        $admin = User::query()->firstOrNew(['email' => 'amon@teslatech.my.id']);
         $admin->forceFill([
             'name' => 'Admin Mampir',
             'password' => Hash::make('gantengmax'),

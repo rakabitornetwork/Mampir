@@ -19,7 +19,7 @@ class DatabaseSeederTest extends TestCase
     {
         $this->seed();
 
-        $admin = User::query()->where('email', 'cimet@mampir.my.id')->firstOrFail();
+        $admin = User::query()->where('email', 'amon@teslatech.my.id')->firstOrFail();
         $this->assertSame('Admin Mampir', $admin->name);
         $this->assertTrue(Hash::check('gantengmax', $admin->password));
         $this->assertTrue($admin->isAdmin());

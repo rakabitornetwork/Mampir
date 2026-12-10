@@ -14,7 +14,7 @@ class PostSeeder extends Seeder
      */
     public function run(): void
     {
-        $author = User::query()->where('email', 'cimet@mampir.my.id')->firstOrFail();
+        $author = User::query()->where('email', 'amon@teslatech.my.id')->firstOrFail();
 
         $posts = [
             [
